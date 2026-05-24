@@ -1,27 +1,27 @@
-# Класс это структура данных,которая служит для описания объектов
 class Person:
-    name: str = "Rayana" # Свойства -> артибут
-    age: int = 17 # Свойства -> артибут
+    address = "Kyrgyzstan" # атрибут класса
+    count = 0              # атрибут класса
 
-    def sleep(self): # поведение -> метод
-        print(f"{self.name} спит")
+    def setup(self, name,surname):
+        self.name = name          # атрибут экземпляра
+        self.surname = surname    # атрибут экземпляра
+        Person.count += 1
 
-    def run(self):
-        print(f"{self.name} running")
+    def info(self): # self = obj_1
+        print(self.name)
+        print(self.surname)
+        print(self.address)
+        print(self.count)
 
+obj_1 =Person()
+obj_2 =Person()
 
-person_1 = Person()# first object
-print(person_1.name)
-print(person_1.age)
-person_1.sleep()
-person_1.run()
+print(obj_1.count)
+print(obj_2.count)
 
-person_2 = Person()# second object
-person_2.name = "Alex"
-person_2.age = 18
-print(person_2.name)
-print(person_2.age)
-person_2.sleep()
-person_2.run()
+obj_1.setup(name="Alice",surname="Bob")
+obj_2.setup("Alice","Bob")
 
-print(person_1.name)
+obj_1.info()
+print("#" * 20)
+obj_2.info()
