@@ -1,27 +1,35 @@
-# Класс это структура данных,которая служит для описания объектов
-class Person:
-    name: str = "Rayana" # Свойства -> артибут
-    age: int = 17 # Свойства -> артибут
+# Наследование
+# Полиморфизм
+# Инкапсуляция
 
-    def sleep(self): # поведение -> метод
-        print(f"{self.name} спит")
+# PEP8 -> Это руководства по написанию кода на языке Python
 
-    def run(self):
-        print(f"{self.name} running")
+class Point:
+    """Класс для представления координат точек на плоскости"""
+    x: int = 1
+    y: int = 2
+
+# getattr(obj, name, [default])
+# hasattr(obj, name)            -> True же False
+# setattr(obj, name, value)
+# delattr(obj, name)
+
+p1 = Point()
+p2 = Point()
+
+print(getattr(p1, 'x'))
+print(getattr(p1, 'y'))
+try:
+    print(getattr(p1, 'z'))
+except AttributeError:
+    setattr(p1, 'z', 5)
+
+print(getattr(p1,'z'))
 
 
-person_1 = Person()# first object
-print(person_1.name)
-print(person_1.age)
-person_1.sleep()
-person_1.run()
-
-person_2 = Person()# second object
-person_2.name = "Alex"
-person_2.age = 18
-print(person_2.name)
-print(person_2.age)
-person_2.sleep()
-person_2.run()
-
-print(person_1.name)
+if not hasattr(p2,'z'):
+    setattr(p2,'z', 5)
+print(hasattr(p2,'z'))
+print(getattr(p2,'z', 'attribute i not found'))
+delattr(p2, 'z')
+print(getattr(p2, 'z'))
